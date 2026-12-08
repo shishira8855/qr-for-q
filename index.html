@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QR for Q | Get a Token</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="brand">QR <span>for Q</span></div><a href="staff.html">Staff login</a></header>
+<main class="wrap"><section class="hero"><p class="eyebrow">DIGITAL QUEUE</p><h1>Skip the waiting-room guesswork.</h1><p>Get your token on your phone and follow your place in the queue.</p></section>
+<section class="panel" id="getPanel"><h2>Get your token</h2><p class="muted">You do not need to provide your name or phone number.</p>
+<button id="getTokenBtn" class="primary">Get a token</button><p id="message" class="message" aria-live="polite"></p></section>
+<section class="panel hidden" id="ticketPanel"><p class="eyebrow">YOUR TOKEN</p><div class="token" id="myToken">—</div><h2 id="ticketStatus">Waiting</h2>
+<div class="stats"><div><strong id="ahead">—</strong><span>People ahead</span></div><div><strong id="wait">—</strong><span>Estimated wait</span></div></div>
+<p class="muted" id="ticketNote">Keep this page open to see live updates.</p><button id="newTokenBtn" class="secondary">Get another token</button></section>
+<section class="panel"><h2>How it works</h2><ol><li>Scan the business QR code.</li><li>Tap “Get a token”.</li><li>Check your position while you wait elsewhere.</li><li>Return when your token is called.</li></ol></section>
+</main><footer>QR for Q · Simple digital queue management</footer>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script><script src="firebase-config.js"></script><script src="customer.js"></script></body></html>

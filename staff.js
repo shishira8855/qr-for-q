@@ -1,0 +1,13 @@
+const $=id=>document.getElementById(id);let tokens={};
+$('loginBtn').onclick=async()=>{ $('loginMessage').textContent='Signing in…';try{await auth.signInWithEmailAndPassword($('email').value.trim(),$('password').value);$('loginMessage').textContent='';}catch(e){$('loginMessage').textContent='Sign-in failed: '+e.message;}};
+$('logoutBtn').onclick=()=>auth.signOut();
+auth.onAuthStateChanged(user=>{ $('loginPanel').classList.toggle('hidden',!!user);$('dashboard').classList.toggle('hidden',!user);if(user){$('staffEmail').textContent=user.email||'Staff';queueRef.on('value',renderQueue);}else queueRef.off('value',renderQueue);});
+function ordered(){return Object.values(tokens).sort((a,b)=>a.order-b.order);}
+function renderQueue(snap){const data=snap.val()||{};tokens=data.tokens||{};const list=ordered();const active=list.find(t=>t.status==='serving');$('currentToken').textContent=active?'#'+active.number:'—';$('waitingCount').textContent=list.filter(t=>t.status==='waiting').length;$('servedCount').textContent=list.filter(t=>t.status==='served').length;
+$('queueList').innerHTML=list.length?'':'<p class="muted">No tokens yet.</p>';list.forEach(t=>{const div=document.createElement('div');div.className='queue-item';const left=document.createElement('div');left.innerHTML='<strong>#'+t.number+'</strong> <span class="status '+t.status+'">'+t.status+'</span>';const right=document.createElement('span');right.className='muted small';right.textContent=t.emergency?'Emergency priority':'';div.append(left,right);$('queueList').append(div);});}
+async function addToken(){const r=await queueRef.child('counter').transaction(v=>(Number(v)||0)+1);const n=r.snapshot.val();await queueRef.child('tokens/'+n).set({number:n,order:Date.now(),status:'waiting',createdAt:Date.now(),walkin:true});}
+$('walkinBtn').onclick=()=>addToken().catch(e=>alert(e.message));
+$('nextBtn').onclick=async()=>{const list=ordered();const active=list.find(t=>t.status==='serving');if(active)await queueRef.child('tokens/'+active.number+'/status').set('waiting');const next=ordered().find(t=>t.status==='waiting');if(next)await queueRef.child('tokens/'+next.number+'/status').set('serving');};
+$('servedBtn').onclick=async()=>{const active=ordered().find(t=>t.status==='serving');if(active)await queueRef.child('tokens/'+active.number+'/status').set('served');};
+$('emergencyBtn').onclick=async()=>{const n=$('emergencyToken').value.trim();const t=tokens[n];if(!t||t.status!=='waiting'){alert('Enter a valid waiting token number.');return;}await queueRef.child('tokens/'+n).update({order:Date.now()-864000000,emergency:true});$('emergencyToken').value='';};
+$('resetBtn').onclick=async()=>{if(confirm('Delete all tokens and reset today’s counter?'))await queueRef.set({counter:0,tokens:{}});};

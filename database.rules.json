@@ -1,0 +1,19 @@
+{
+  "rules": {
+    "queues": {
+      "$date": {
+        ".read": true,
+        "counter": {
+          ".write": true,
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        },
+        "tokens": {
+          "$token": {
+            ".write": "auth != null || (!data.exists() && newData.hasChildren(['number','order','status','createdAt']) && newData.child('number').isNumber() && newData.child('status').val() == 'waiting')",
+            ".validate": "newData.hasChildren(['number','order','status','createdAt']) && newData.child('number').val() == $token.toNumber() && newData.child('status').isString()"
+          }
+        }
+      }
+    }
+  }
+}

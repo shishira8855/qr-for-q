@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QR for Q | Staff dashboard</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="brand">QR <span>for Q</span></div><a href="index.html">Customer page</a></header>
+<main class="wrap wide"><section class="hero"><p class="eyebrow">STAFF AREA</p><h1>Queue dashboard</h1><p>Manage today's queue from your computer.</p></section>
+<section class="panel" id="loginPanel"><h2>Staff sign in</h2><label>Email<input id="email" type="email" autocomplete="username" placeholder="staff@example.com"></label><label>Password<input id="password" type="password" autocomplete="current-password" placeholder="Password"></label><button class="primary" id="loginBtn">Sign in</button><p class="message" id="loginMessage"></p><p class="muted small">Create a staff account in Firebase Authentication before signing in.</p></section>
+<section id="dashboard" class="hidden">
+<div class="toolbar"><div><span class="muted">Signed in as</span><strong id="staffEmail"></strong></div><button class="secondary" id="logoutBtn">Sign out</button></div>
+<section class="panel"><div class="row"><div><p class="eyebrow">NOW SERVING</p><div class="token small-token" id="currentToken">—</div></div><div class="actions"><button class="primary" id="nextBtn">Call next</button><button class="secondary" id="servedBtn">Mark served</button></div></div>
+<div class="stats"><div><strong id="waitingCount">0</strong><span>Waiting</span></div><div><strong id="servedCount">0</strong><span>Served</span></div></div></section>
+<section class="panel"><h2>Walk-in customer</h2><button class="secondary" id="walkinBtn">＋ Add walk-in token</button>
+<div class="inline-form"><input id="emergencyToken" placeholder="Token number (e.g. 14)"><button class="danger" id="emergencyBtn">Prioritize emergency</button></div><p class="muted small">Emergency priority moves the selected waiting token to the front. Use only when necessary.</p></section>
+<section class="panel"><h2>Today's queue</h2><div id="queueList" class="queue-list"><p class="muted">Loading queue…</p></div><button class="secondary" id="resetBtn">Reset today's queue</button><p class="muted small">Reset removes today's queue records. Use at the start of a new business day only.</p></section>
+</section></main><footer>QR for Q · Staff dashboard</footer>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script><script src="firebase-config.js"></script><script src="staff.js"></script></body></html>
